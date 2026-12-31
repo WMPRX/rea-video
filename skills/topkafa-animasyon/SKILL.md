@@ -19,7 +19,7 @@ Tamamı kodla üretilen film: karakter, mekân, ışık, müzik ve efekt bu klas
 
 ## Beş hazır referans film
 
-Her biri ayrı konu, mekân ve palettir; `video.mp4` sonucu, `sahne.js` bütün planların kodudur. Yeni filmde **en yakın olanı aç, planlarını örnek al.**
+Her biri ayrı konu, mekân ve palettir; `video.mp4` sonucu, `pafta.jpg` her planın başı–ortası–sonu (soldaki sayı plan sırası), `sahne.js` bütün planların kodudur. Önce paftaya bak. Yeni filmde **en yakın olanı aç, planlarını örnek al.**
 
 | Klasör | Konu ve mekân | Palet | Buradan alınacaklar |
 |---|---|---|---|
