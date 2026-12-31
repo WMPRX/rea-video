@@ -172,8 +172,10 @@ def ana():
         if len(b) < int(c or 1): raise SystemExit(f"kelime yok: {q}")
         return b[int(c or 1) - 1][1] + ek
     T = float(mk["sure"]); N = n(T)
-    ham = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(D / "anlatim.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    an_ = np.zeros(N); v = np.frombuffer(ham, np.float32)[:N]; an_[: len(v)] = v; an_ = suz(an_, 75); dol = np.abs(an_); r = np.sqrt(np.mean(an_[dol > .02] ** 2)); an_ *= .17 / r
+    var = (D / "anlatim.wav").exists()  # --sessiz taslakta anlatım yoktur: yalnız müzik ve efekt
+    if not var: print("  anlatim.wav yok: yalnız müzik ve efekt karıştırılıyor")
+    ham = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(D / "anlatim.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout if var else b""
+    an_ = np.zeros(N); v = np.frombuffer(ham, np.float32)[:N]; an_[: len(v)] = v; an_ = suz(an_, 75); dol = np.abs(an_); dol = dol > .02; an_ *= .17 / np.sqrt(np.mean(an_[dol] ** 2)) if dol.any() else 1
     zr = suz(np.abs(an_), None, 4, 1); zr = np.clip(zr / .06, 0, 1); kis = 1 - .68 * zr                       # anlatım altında müzik/ortam çekilir
     mz = muzik(mk["muzik"], T, an); mz = (mz * .55 + yanki(mz, 2.8) * .38) * kis * 10 ** (mk["muzik"].get("dB", 0) / 20)
     ot = np.zeros((2, N))
@@ -190,7 +192,7 @@ def ana():
     ef = (ef + yanki(ef, mk.get("oda", 1.4)) * mk.get("yanki", .3)) * .85 * (1 - .42 * zr); an2 = np.stack([an_, an_]); an2 = an2 + yanki(an2, .7) * .045
     # denetim: konuşma sırasında anlatım - yatak farkı (dB, 300-4000 Hz); 9 dB altı satır yazdırılır
     b_, a_ = suz((mz + ot + ef).mean(0), 300, 4000), suz(an_, 300, 4000)
-    for l in ses["satirlar"]:
+    for l in ses["satirlar"] if var else []:
         i, j = n(l["bas"]), n(l["bit"]); g = 20 * np.log10((np.sqrt(np.mean(a_[i:j] ** 2)) + 1e-9) / (np.sqrt(np.mean(b_[i:j] ** 2)) + 1e-9))
         if g < 9 or "--denet" in sys.argv: print(f"  satır {l['id']}: anlatım yataktan {g:.0f} dB yukarıda" + (" (AZ)" if g < 9 else ""))
     x = an2 + mz + ot + ef; x *= np.stack([np.clip((T - np.arange(N) / SR) / .6, 0, 1)] * 2); x = np.tanh(x * 1.1) / 1.1
