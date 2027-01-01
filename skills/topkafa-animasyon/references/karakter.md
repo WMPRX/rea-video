@@ -16,7 +16,7 @@ Yüz yalnız göz, kaş, ağızdır; burun ve kulak yok. Mizah **ifadesizlikten*
 - `giysi`: `renk`, `alt` (eteğin bittiği yer; −.2 bel, −1 diz üstü), `kol` (0 kolsuz, 1 dirsek, 1.9 bilek), `bol`, `yaka` (u, v, dik, acik), `kalin`, `kemer`. Katman için diziye ekle.
 
 ## Poz
-`S.kar(ad, { x, y, z, yaw, pitch, tilt, poz, ifade, bak:[x,y], agiz })`; yaw 0 kameraya, 3.14 sırtı dönük, artı = ekranın sağı.
+`S.kar(ad, { x, y, z, yaw, pitch, tilt, poz, ifade, bak:[x,y], agiz })`; yaw 0 kameraya, 3.14 sırtı dönük, artı = ekranın sağı. `bak` değerleri −1…1 arası: x artı = ekranın sağı, y artı = aşağı (el ve parmak yönleriyle aynı).
 Hazır: dur, sakin, uzan, avuc, siper, sarkik, otur, comel, sus, sari, selam, dusun, it, gogus; döngüler `yuru(t*1.1)`, `kosu(t*1.7)`.
 
 Kendi pozun, hazır bir pozun üstüne: `{ ...POZ.dur, SG:[.3,.4,1.9], eSG:'acik' }`

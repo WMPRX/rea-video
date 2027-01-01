@@ -4,7 +4,7 @@ const YUZ = {
   metal: { kat: 0, pur: .34, met: .9, olc: 1.3, nor: .55, asn: 1 }, pas: { kat: 9, pur: .78, met: .35, olc: 1.1, nor: 1.1, asn: 1.2 }, boya: { kat: 1, pur: .46, met: 0, olc: 1.3, nor: .5, asn: 1 },
   tas: { kat: 2, pur: .92, met: 0, olc: .8, nor: 1.25, asn: 1 }, tahta: { kat: 3, pur: .7, met: 0, olc: 1.1, nor: .8, asn: .75 }, kumas: { kat: 4, pur: .95, met: 0, olc: 5, nor: .55, asn: .5, hav: .5 }, deri: { kat: 5, pur: .5, met: 0, olc: 6, nor: .9, asn: 1 },
   siva: { kat: 6, pur: .94, met: 0, olc: .55, nor: 0.5, asn: 1 }, toprak: { kat: 7, pur: .97, met: 0, olc: .5, nor: 1.2, asn: .8 }, seramik: { kat: 8, pur: .2, met: 0, olc: 1.2, nor: .15, asn: .3 }, cam: { kat: -1, pur: .06, met: 0, olc: 1, nor: 0, asn: 0 },
-  ten: { kat: 10, pur: .62, met: 0, olc: 9, nor: .16, asn: .12, ten: 1 }, et: { kat: 10, pur: .3, met: 0, olc: 1.1, nor: 1.1, asn: .7, ten: .7 }, sac: { kat: -1, pur: .5, met: 0, olc: 1, nor: 0, asn: 0, hav: .25 }, yaprak: { kat: 6, pur: .6, met: 0, olc: 2, nor: .6, asn: .6, hav: .3 },
+  ten: { kat: 10, pur: .62, met: 0, olc: 9, nor: .16, asn: .12, ten: 1 }, et: { kat: 10, pur: .4, met: 0, olc: .6, nor: .3, asn: .4, ten: .7 }, sac: { kat: -1, pur: .5, met: 0, olc: 1, nor: 0, asn: 0, hav: .25 }, yaprak: { kat: 6, pur: .6, met: 0, olc: 2, nor: .6, asn: .6, hav: .3 },
 };
 const YUZ_KAT = 12, YUZ_N = 512; // 11: su dalgacığı
 function yuzeyHarita() {
