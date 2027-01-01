@@ -1,4 +1,4 @@
-{ "sure": 47.4,
+{ "sure": 47.4, "denge": { "ortam": -28 },
   "muzik": { "kok": 38, "tempo": 92, "bolumler": [
     [0, "gerilim", 1],
     ["1:ve-.1", "sus", 0],
@@ -16,7 +16,7 @@
     ["10:son+.15", "huzun", 1]] },
   "ortam": [
     [0, "4:çünkü", "firtina", -15],
-    ["4:çünkü", "8:ekmekler+.8", "ates", -19],
+    ["4:çünkü", "8:ekmekler+.8", "ates", -27],
     ["9-.3", "10-.2", "ruzgar", -22],
     ["10-.2", 47.4, "ruzgar", -17]],
   "efekt": [
@@ -42,9 +42,9 @@
     ["4:sen+.4", "adim", -6],
     ["4:sen+.7", "adim", -6],
     ["4:çünkü-.05", "kapak", -10],
-    ["5", "tas", -13],
+    ["5", "tas", -18],
     ["5:çatılar+.85", "halat", -6],
-    ["5:çatılar+.9", "tas", -7],
+    ["5:çatılar+.9", "tas", -11],
     ["5:yapılmadı-.05", "kum", -8],
     ["6:daha", "suzul", -13],
     ["7:ekmek", "can", -18],
@@ -55,7 +55,7 @@
     ["8:tutuyorsun+.4", "adim", -6],
     ["8:tutuyorsun+.7", "adim", -6],
     ["8:ekmekler+.55", "darbe", 0],
-    ["8:ekmekler+.6", "tas", -4],
+    ["8:ekmekler+.6", "tas", -7],
     ["9-.3", "tas", -14],
     ["9:biri", "adim", -12],
     ["9:biri+.5", "adim", -12],
@@ -63,5 +63,5 @@
     ["9:seksen", "pat", -9],
     ["9:hâlâ", "can", -15, 0, -5],
     ["10-.2", "kabarcik", -22],
-    ["10:o+.7", "isirik", -7],
+    ["10:o+.7", "isirik", -9],
     [46.75, "alt", -9]] }

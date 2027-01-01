@@ -54,7 +54,9 @@
   {
    "id": "10",
    "metin": "Hani parmağındaki o sarı iltihap var ya? İşte o.",
-   "once": 0.4
+   "once": 0.4,
+   "tohum": 100,
+   "sonra": 0.4
   },
   {
    "id": "11",

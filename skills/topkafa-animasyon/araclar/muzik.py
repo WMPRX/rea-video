@@ -6,7 +6,7 @@ miks.json:
   muzik : {"kok": 38, "tempo": 84, "bolumler": [[an, mod, güç], ...]}   kok: MIDI nota; mod: gerilim | merak | nabiz | huzun | acilis | sus
   ortam : [[başlangıç, bitiş, tür, dB], ...]                             tür: ruzgar | sualti | ugultu | kan | ates | firtina | sehir | uzay
   efekt : [[an, tür, dB, pan?, perde?], ...]                             tür listesi: FX sözlüğü
-  denge : {"konusma": -17, "bosluk": -9, "ortam": -27}                  isteğe bağlı; anlatıma göre dB (aşağıdaki DENGE)
+  denge : {"konusma": -24, "bosluk": -14, "ortam": -25}                  isteğe bağlı; anlatıma göre dB (aşağıdaki DENGE)
 an: saniye ya da sahne.js ile aynı yazım: "6:kestirerek-.1", "3:65%", "3:üç#2", "7:son"
 """
 import json, re, subprocess, sys, unicodedata
@@ -105,7 +105,7 @@ def f_robot():
     for i, m in enumerate([84, 91, 88]): koy(o, sin_(hz(m) * (1 + .02 * np.sin(TAU * 26 * tt(.16))), .16) * zarf(.16, .01, .06), i * .17)
     return o
 # Anlatıma göre hedef seviyeler (dB, 150-6000 Hz). Referans videolar dinlenerek kondu: anlatım hep önde, müzik boşlukta açılır, ortam ancak fark edilir.
-DENGE = {"konusma": -20, "bosluk": -11, "ortam": -27}
+DENGE = {"konusma": -24, "bosluk": -14, "ortam": -25}
 # Efekt türü kırpması: geçiş vızıltısı ve çizgi-film kabarcığı geride, gerçek temas sesleri önde kalsın
 KIRP = {"suzul": -4, "suzul_uzun": -3, "yuksel": -2, "kabarcik": -3, "alt": -2, "pat": -2, "robot": -3, "bip": -2, "buhar": -2, "kibar": -1, "cam": 2}
 FX = {k[2:]: v for k, v in list(globals().items()) if k.startswith("f_")}
@@ -198,7 +198,7 @@ def ana():
         y = bir(FX[tur]()) * .5 * 10 ** ((db + KIRP.get(tur, 0)) / 20)
         if per: k = 2 ** (per / 12); y = np.interp(np.arange(0, len(y) - 1, k), np.arange(len(y)), y)
         for c, w in ((0, np.cos((pan + 1) * np.pi / 4)), (1, np.sin((pan + 1) * np.pi / 4))): koy(ef[c], y * w * 1.2, max(0, a))
-    ef = (ef + yanki(ef, mk.get("oda", 1.4)) * mk.get("yanki", .3)) * .85 * (1 - .45 * zr); an2 = np.stack([an_, an_]); an2 = an2 + yanki(an2, .7) * .045
+    ef = (ef + yanki(ef, mk.get("oda", 1.4)) * mk.get("yanki", .22)) * 1.15 * (1 - .45 * zr); an2 = np.stack([an_, an_]); an2 = an2 + yanki(an2, .7) * .045
     # denetim: konuşma sırasında anlatım - yatak farkı (dB, 300-4000 Hz); 9 dB altı satır yazdırılır
     b_, a_ = suz((mz + ot + ef).mean(0), 300, 4000), suz(an_, 300, 4000)
     for l in ses["satirlar"] if var else []:

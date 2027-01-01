@@ -33,7 +33,7 @@
   {
    "id": "5",
    "metin": "Aslında, seni tek halat tutmuyor. Altı tane var. Ve biri bile tek başına yeter.",
-   "tohum": 100
+   "tohum": 103
   },
   {
    "id": "6",
@@ -43,7 +43,7 @@
    "id": "7",
    "metin": "Kapağı açıyorsunuz. Ve yukarıda, bu şehrin unuttuğu, bir şey var.",
    "once": 0.2,
-   "sonra": 0.6,
+   "sonra": 0.44,
    "tohum": 101
   },
   {

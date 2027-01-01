@@ -41,7 +41,7 @@
     ["3:yine+.5", "tik", -7],
     ["3:yine+1", "tik", -7],
     ["3:yine+1.5", "tik", -7],
-    ["4-.12", "buhar", -11],
+    ["4-.12", "buhar", -13],
     ["4:dilindeki+.1", "kabarcik", -9],
     ["4:kaynar", "buhar", -10],
     ["5:çalıyor", "kapi_metal", -5, 0.4],

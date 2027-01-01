@@ -52,7 +52,7 @@
     ["5:yeter-.2", "metal", -9],
     ["6-.1", "suzul_uzun", -4],
     ["6:frenler+.1", "darbe", 2],
-    ["6:frenler+.12", "kivilcim", 1],
+    ["6:frenler+.12", "kivilcim", -1],
     ["6:bir-.12", "suzul", -10],
     ["6:kestirerek", "suzul", -6],
     ["6:kestirerek+.15", "balta", 0],

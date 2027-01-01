@@ -39,10 +39,10 @@ Seviyeler elle değil **hedefle** ayarlanır (`muzik.py` içinde `DENGE`, anlat�
 
 | | konuşmada | boşlukta |
 |---|---|---|
-| müzik | −20 | −11 |
-| ortam | −27 | −23 |
+| müzik | −24 | −14 |
+| ortam | −25 | −21 |
 
-Filme özel sapma: `miks.json` içine `"denge": {"konusma": -22}`. Referansta anlatım hep önde ve kurudur; müzik iki satır arasında öne çıkar.
+Filme özel sapma: `miks.json` içine `"denge": {"konusma": -26}`. Referansta anlatım hep önde ve kurudur; müzik iki satır arasında öne çıkar.
 - **Müziği sık sık kes.** Çocuğun ya da başka birinin repliği, kuru espri ("Ve sen, ekmek bekliyorsun"), son sorudan önceki an `sus` olsun; film başına 3–5 kez, 1–3 sn. Ölü boşluk olmasın diye ortam sürsün.
 - Geçiş vızıltısı ve kabarcık geride kalır (`KIRP`); kapı, fren, darbe, çatlak gibi gerçek temaslar 0…+3 dB yazılabilir. Islık gibi duyulan `metal`i −15'in üstüne çıkarma.
 - Tıkırtılı efekti (ates, tas, tik) anlatımın altında art arda dizme; ritim gibi duyulur.
