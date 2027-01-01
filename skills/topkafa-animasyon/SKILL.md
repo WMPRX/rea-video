@@ -38,7 +38,7 @@ Komutlar bu skill klasöründen çalışır. Gerekenler: Node ≥ 18 + Playwrigh
 3. **Plan listesi.** Her satıra 2–4 plan, kesmeler kelimelere bağlı (`on: '6:kestirerek-.1'`). Ortalama 1,7 sn. Önce liste: *ölçek, açı, kim ne yapıyor, hangi kelimede ne değişiyor*.
 4. **Sahne kodu.** `sahne.js`: `kadro`, `esya`, `setler`, `planlar`.
 5. **Bakarak düzelt.** `node araclar/render.mjs <is> --plankare` bütün planların tek paftasını `<is>/_render/pafta.jpg` olarak verir. Paftayı gerçekten aç ve incele. Sorunlu planın hareketini sık kareyle denetle: `--kareler 12.1,12.2,12.3,…`.
-6. **Ses.** `miks.json` yaz, `python3 araclar/muzik.py <is>` → `ses.m4a` (−15 LUFS). `--denet` ile dengeyi ölç, `node araclar/dinle.mjs <is>` ile dinlet (`references/ses.md`).
+6. **Ses.** `miks.json` yaz, `python3 araclar/muzik.py <is>` → `ses.m4a` (−15 LUFS). `--denet` ile dengeyi ölç, `node araclar/dinle.mjs <is>` ile dinlet (`references/ses.md`); render sonrası `--tur gorsel,izle` ile görüntüyü de denetlet.
 7. **Render.** `node araclar/render.mjs <is> --isci 3` → `video.mp4`. 50 sn film dört çekirdekte (ekran kartsız) yaklaşık 20 dakikadır; arka planda çalıştır, `--isci` sayısını çekirdek sayısından bir eksik tut. Yarıda kesilirse `--devam`. Sonradan düzelen planları tek başına yenile: `--planlar 7,12`.
 
 ## Teslimden önce her planda bak
