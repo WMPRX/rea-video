@@ -79,8 +79,8 @@ const bulutSac = K => { kep(K, BO.sac, { kal: .12, hat: [[-1.2, -.75], [-.4, -.7
   K.sac = (sal, t, o) => g(G, bicim, o, t, (x, y, z, i) => { const w = uc[i] * uc[i]; return [x - clamp(sal * .55, -.6, .6) * w + nz(t * 1.1 + y * .7, 3) * .045 * w, y, z]; }); K.sac.bicim = 1; };
 
 const BULUT = (o = {}) => ({ tip: 'kahraman', boy: .232, oran: KAHR, ten: BO.ten, kizar: 0, kafaEk: K => { bulutSac(K); K.g.scale.setScalar(.84); },
-  giysi: [{ renk: BO.tis, alt: -.14, kol: 0, yaka: 'yuvarlak', bol: .4, kalin: .045 }, { renk: BO.ceket, alt: -.5, kol: 1.8, koluc: .1, yaka: 'acik', bol: .7, kalin: .085, acik: .2, acikA: .1, klapa: 0 }], pantolon: { renk: BO.pan, boy: .9, uc: .0, kalin: .055 }, ayak: { renk: BO.ayak, boy: .24, yuz: 'kumas', taban: ['#F4E4C8', '#9C84A0'] },
-  ek: k => { const f = k.sp.giysi[1].f; ONK(k); paca(k, .9, ['#4A4466', '#1C1838'], .06); dikYaka(k, ['#E8553C', '#7A1E46'], { h: .24, ac: .5, kat: 1.42, geri: .25, e: .07 }); kabuk(k, f, p => Math.abs(p[1] + .41) - .075, ['#E8553C', '#7A1E46'], { e: .03, etek: 1, lo: [-1.1, -.66, -.9], hi: [1.1, -.16, .9], h: .028, kontur: .024 }); kolMans(k, 1.8, .15, ['#E8553C', '#7A1E46'], .07); } });
+  giysi: [{ renk: BO.tis, alt: -.14, kol: 0, yaka: 'yuvarlak', bol: .4, kalin: .045 }, { renk: BO.ceket, alt: -.5, kol: 1.8, koluc: .1, yaka: 'acik', bol: .7, kalin: .085, acik: .2, acikA: .1, klapa: 0, serbest: 3 }], pantolon: { renk: BO.pan, boy: .9, uc: .0, kalin: .055 }, ayak: { renk: BO.ayak, boy: .24, yuz: 'kumas', taban: ['#F4E4C8', '#9C84A0'] },
+  ek: k => { const f = k.sp.giysi[1].f; ONK(k); paca(k, .9, ['#4A4466', '#1C1838'], .06); dikYaka(k, ['#E8553C', '#7A1E46'], { h: .24, ac: .5, kat: 1.42, geri: .25, e: .07 }); kabuk(k, f, p => Math.abs(p[1] + .41) - .075, ['#E8553C', '#7A1E46'], { e: .03, etek: 3, lo: [-1.1, -.66, -.9], hi: [1.1, -.16, .9], h: .028, kontur: .024 }); kolMans(k, 1.8, .15, ['#E8553C', '#7A1E46'], .07); } });
 // ---- KAPTAN
 const AK = ['#C9C6D6', '#625C86'];
 const KAPTAN = () => ol({ bas: .78, en: .9, cene: .17, uz: .08, yuz: { kas: '#8E8AA6', kalin: .062, goz: '#5E86A0', yas: 1, iz: 1, agizsiz: 0 } }, { boy: .228, oran: GENIS, ten: ['#D49A78', '#744058'],

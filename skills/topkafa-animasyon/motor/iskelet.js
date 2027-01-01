@@ -10,9 +10,6 @@ const DER = Math.PI / 180;
 // govde: kalça->boyun kökü; bel: kalça->bel; sw: omuz eklemi; ua/fa kol; th/sh bacak; el: el boyu; kesitler [yarı en, yarı derinlik]
 const ORAN = {
   kahraman: { govde: 1.95, bel: .5, sw: .6, omDus: .34, hw: .27, boyun: .12, kafaY: 1.0, kafaZ: .06, ua: 1.1, fa: 1.02, el: .66, th: 1.2, sh: 1.12, bilekY: .17, kol: [.205, .185, .15, .168, .108], bacak: [.265, .235, .19, .17, .108], kesit: { boyun: [.28, .26], gogus: [.57, .37], bel: [.5, .34], kalca: [.5, .36] }, omK: .2, ayak: .64, U: 1, B: 1 },
-  insan: { govde: 4.5, bel: 1.2, sw: 1.38, omDus: .52, hw: .58, boyun: .5, kafaY: .82, kafaZ: .16, ua: 2.55, fa: 2.2, el: 1.42, th: 3.55, sh: 3.35, bilekY: .42, kol: [.52, .46, .36, .42, .25], bacak: [.78, .66, .47, .5, .28], kesit: { boyun: [.42, .42], gogus: [1.3, .82], bel: [.98, .7], kalca: [1.26, .9] }, omK: .42, ayak: 1.35, U: 2.32, B: 2.95 },
-  kadin: { govde: 4.3, bel: 1.25, sw: 1.12, omDus: .5, hw: .56, boyun: .55, kafaY: .82, kafaZ: .16, ua: 2.45, fa: 2.1, el: 1.24, th: 3.6, sh: 3.4, bilekY: .4, kol: [.4, .35, .28, .32, .19], bacak: [.76, .62, .42, .44, .23], kesit: { boyun: [.33, .34], gogus: [1.04, .78], bel: [.74, .58], kalca: [1.2, .88] }, omK: .34, ayak: 1.15, U: 2.24, B: 3.0 },
-  cocuk: { govde: 2.7, bel: .8, sw: .84, omDus: .36, hw: .4, boyun: .3, kafaY: .88, kafaZ: .12, ua: 1.45, fa: 1.28, el: .92, th: 1.85, sh: 1.7, bilekY: .28, kol: [.34, .3, .25, .27, .18], bacak: [.5, .43, .33, .32, .2], kesit: { boyun: [.3, .3], gogus: [.8, .56], bel: [.72, .52], kalca: [.76, .56] }, omK: .28, ayak: .9, U: 1.32, B: 1.53 },
 };
 
 // Poz alanları (hepsi isteğe bağlı): egim öne eğilme, yat yana yatma, don göğüs burulması (rad), legen leğen yatması, kalX kalça kayması,
