@@ -2,13 +2,32 @@
 
 ## Kahramanlar (`kadro: { ben: 'A' }`)
 Birim R = kafa yarıçapı (0,235 m). Boy 6,7 R, kafa boyun %30'u.
-- **A**: kel, tek kıvrım; yırtık yakalı sarı gömlek, göğüste ve kollarda altın damar, pembe bileklik, lacivert yırtık pantolon, çıplak ayak.
+- **A, baş kahraman (Üç Tel)**: kel krem kafa, küçük kulaklar, tepede üç tel saç; göğsünde krem zikzaklı yeşil tişört, kıvrık paçalı mor pantolon, ekranın sağındaki ayakta sarı bot, solundakinde mercan rengi çizgili çorap. Görünüşü `kahraman.jpg`, kodu `motor/uctel.js`. Kullanıcı başka karakter istemedikçe her filmde bunu kullan.
 - **B**: gür koyu lüle saç, hardal atlet, üst kolda iki altın halka, lacivert kısa pantolon.
 
-Yüz yalnız göz, kaş, ağızdır; burun ve kulak yok. Mizah **ifadesizlikten** gelir: `bos` ve `supheli` en çok kullanılanlardır, büyük tepkiler nadirdir.
+### Üç tel saç
+Saç ifadeyi kendiliğinden izler, ifade değişince yaylanarak yeni duruşuna geçer.
+
+| Duruş | İfade |
+|---|---|
+| `bos`: kendi hâlinde | notr, bos, kapali |
+| `mutlu`: uçları kıvrılır | gulum, mutlu |
+| `supheli`: ortadaki soru işareti | supheli, merak |
+| `uzgun`: aşağı sarkar | uzgun, endise (yarı yarıya) |
+| `saskin`: dimdik | saskin, korku; dalga ve yutkun (kısmen) |
+| `sert`: zikzak | sert, bagir |
+| `kosu`: geriye yatar | yalnız elle |
+
+Elle: `S.kar('ben', { sac: 'kosu', … })` ya da karışım `sac: ['bos', 'saskin', q]`. Koşuda ve rüzgârda `kosu` yaz.
+Saç kafanın 0,15–0,23 m üstüne çıkar. Yakın planda kadraja al: bakış noktasını (`h`) 1,27–1,32'ye, `fov`'u 54–60'a getir.
+
+### Başka kılık
+`kadro: { ben: ucTel({ giysi:[…], pantolon:{…}, ayak:{…} }) }`: kafa, kulak ve saç kalır. `giysi` verilirse zikzak bant, `pantolon` ya da `ayak` verilirse bot ve çorap kalkar. Kask takacaksa `sacSinir: 1.24` ekle (teller camın içine sığar), kaskı çıkardığı planda `S.kar('ben', { kasksiz: 1, … })`. Örnek: `ornekler/03-mars`.
+
+Yüz yalnız göz, kaş, ağızdır; burun yok. Mizah **ifadesizlikten** gelir: `bos` ve `supheli` en çok kullanılanlardır, büyük tepkiler nadirdir.
 
 ## Kendi kahramanın
-`kadro` içine nesne yaz: `{ tip:'kahraman', kivrim:0, sac:1, sacR:['#8A3A2A','#3E1424'], giysi:[{ renk:['#4AA0C8','#1E3E7E'], alt:-.3, kol:.85, yaka:'v', bol:.8 }], pantolon:{ renk:['#3A3A4A','#1A1A26'], boy:1 } }`. Yayınlanacak işte kıvrımı ve sarı-altın birleşimini değiştir.
+`kadro` içine nesne yaz: `{ tip:'kahraman', sac:1, sacR:['#8A3A2A','#3E1424'], giysi:[{ renk:['#4AA0C8','#1E3E7E'], alt:-.3, kol:.85, yaka:'v', bol:.8 }], pantolon:{ renk:['#3A3A4A','#1A1A26'], boy:1 } }`. `kivrim:1` tepeye kıvrık bir perçem koyar.
 
 ## İnsanlar
 `{ tip:'insan'|'kadin'|'cocuk', ten:[açık,gölge], sac:[…], sacTip, sakal:1, biyik:1, goz, dudak, giysi:[…], pantolon:{renk,boy}, ayak:{renk,boy}, etek }`

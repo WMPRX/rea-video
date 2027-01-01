@@ -17,6 +17,10 @@ Tamamı kodla üretilen film: karakter, mekân, ışık, müzik ve efekt bu klas
 | `references/motor.md` | `sahne.js` yazarken: bütün çağrılar |
 | `references/ses.md` | seslendirme, müzik, efekt |
 
+## Baş kahraman
+
+`kahraman.jpg`: **Üç Tel** (`kadro: { ben: 'A' }`). Kel, tepesinde ifadesine göre şekil değiştiren üç tel saç, yeşil tişört, mor pantolon, tek sarı bot, tek çorap. Kullanıcı başkasını istemedikçe filmlerin kahramanı odur.
+
 ## Beş hazır referans film
 
 Her biri ayrı konu, mekân ve palettir; `video.mp4` sonucu, `pafta.jpg` her planın başı–ortası–sonu (soldaki sayı plan sırası), `sahne.js` bütün planların kodudur. Önce paftaya bak. Yeni filmde **en yakın olanı aç, planlarını örnek al.**
@@ -55,4 +59,4 @@ Komutlar bu skill klasöründen çalışır. Gerekenler: Node ≥ 18 + Playwrigh
 
 ## Uyarı
 
-Kahramanların tasarımı referans kanalın karakterine bilerek yakındır. Kullanıcı yayınlayacaksa ve karakter kendisine ait değilse kıvrımı, kıyafeti ve renkleri değiştirmesini öner (`references/karakter.md`, "Kendi kahramanın"). Font ve three.js lisansları `motor/LISANSLAR.md` içindedir.
+Baş kahraman A (Üç Tel) bu skill için tasarlandı. Saçlı kahraman B ise referans kanalın karakterine bilerek yakındır: kullanıcı yayınlayacaksa B yerine A'yı ya da kendi kahramanını öner (`references/karakter.md`). Font ve three.js lisansları `motor/LISANSLAR.md` içindedir.
