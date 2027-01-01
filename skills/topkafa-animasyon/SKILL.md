@@ -49,7 +49,7 @@ Komutlar bu skill klasöründen çalışır. Gerekenler: Node ≥ 18 + Playwrigh
 4. **Sahne kodu.** `sahne.js`: `kadro`, `esya`, `setler`, `planlar`.
 5. **Bakarak düzelt.** `node araclar/render.mjs <is> --plankare` bütün planların tek paftasını `<is>/_render/pafta.jpg` olarak verir. Paftayı gerçekten aç ve incele. Sorunlu planın hareketini sık kareyle denetle: `--kareler 12.1,12.2,12.3,…`.
 6. **Ses.** `miks.json` yaz, `python3 araclar/muzik.py <is>` → `ses.m4a` (−15 LUFS). `--denet` ile dengeyi ölç, `node araclar/dinle.mjs <is>` ile dinlet (`references/ses.md`); render sonrası `--tur gorsel,izle` ile görüntüyü de denetlet.
-7. **Render.** `node araclar/render.mjs <is> --isci 3` → `video.mp4`, 2560×1440. Başka boy: `--kalite 1080` (taslak, en hızlısı) ya da `--kalite 2160` (4K). 50 sn film dört çekirdekte (ekran kartsız) 1440p'de SURE sürer; arka planda çalıştır, `--isci` sayısını çekirdek sayısından bir eksik tut. Yarıda kesilirse `--devam`. Sonradan düzelen planları tek başına yenile: `--planlar 7,12`.
+7. **Render.** `node araclar/render.mjs <is> --isci 3` → `video.mp4`, 2560×1440. Başka boy: `--kalite 1080` (taslak, en hızlısı) ya da `--kalite 2160` (4K). 50 sn film dört çekirdekte (ekran kartsız) 1440p'de yaklaşık 35 dakika sürer; arka planda çalıştır, `--isci` sayısını çekirdek sayısından bir eksik tut. Yarıda kesilirse `--devam`. Sonradan düzelen planları tek başına yenile: `--planlar 7,12`.
 
 ## Teslimden önce her planda bak
 
