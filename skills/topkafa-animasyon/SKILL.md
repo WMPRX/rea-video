@@ -39,14 +39,16 @@ Komutlar bu skill klasöründen çalışır. Gerekenler: Node ≥ 18 + Playwrigh
 4. **Sahne kodu.** `sahne.js`: `kadro`, `esya`, `setler`, `planlar`.
 5. **Bakarak düzelt.** `node araclar/render.mjs <is> --plankare` bütün planların tek paftasını `<is>/_render/pafta.jpg` olarak verir. Paftayı gerçekten aç ve incele. Sorunlu planın hareketini sık kareyle denetle: `--kareler 12.1,12.2,12.3,…`.
 6. **Ses.** `miks.json` yaz, `python3 araclar/muzik.py <is>` → `ses.m4a` (−15 LUFS). `--denet` ile dengeyi ölç, `node araclar/dinle.mjs <is>` ile dinlet (`references/ses.md`).
-7. **Render.** `node araclar/render.mjs <is> --isci 3` → `video.mp4`. 50 sn film dört çekirdekte (ekran kartsız) yaklaşık 8–10 dakikadır; arka planda çalıştır, `--isci` sayısını çekirdek sayısından bir eksik tut. Yarıda kesilirse `--devam`. Sonradan düzelen planları tek başına yenile: `--planlar 7,12`.
+7. **Render.** `node araclar/render.mjs <is> --isci 3` → `video.mp4`. 50 sn film dört çekirdekte (ekran kartsız) yaklaşık 20 dakikadır; arka planda çalıştır, `--isci` sayısını çekirdek sayısından bir eksik tut. Yarıda kesilirse `--devam`. Sonradan düzelen planları tek başına yenile: `--planlar 7,12`.
 
 ## Teslimden önce her planda bak
 
 - Omuz, dirsek, bilek kesintisiz mi? El, tuttuğu şeye **değiyor** mu? Bardak, sap, kulp: `{ kavra: r }` + `tut()` (`references/karakter.md`, "Nesne tutma"); gözle tahmin etme.
 - Karakter kazık gibi mi duruyor? Ağırlık tek bacakta, omuz ve leğen ters eğik, iki kol farklı yükseklikte olmalı.
 - Jestin hazırlığı, taşması ve sönmesi var mı? Planın başı, ortası ve sonu yan yana konduğunda siluet değişmeli; değişmiyorsa `oyna()` ile en az üç anahtar yaz.
-- Üç derinlik katmanı var mı: önde bulanık bir şey, ortada özne, arkada dekor?
+- Derinlik katmanları var mı: önde bulanık bir şey, ortada net özne, arkada dekor, ufukta pusa karışan kütle?
+- Metal, taş, tahta, kumaş ve ten birbirinden ayrılıyor mu? Hepsi aynı parlıyorsa `yz(...)` eksiktir.
+- Odak gözde mi? Su çevresini yansıtıyor mu? Işık demeti görünüyor ama yüzü patlatmıyor mu?
 - Yüz yarı ışıkta mı, saç ve kafa zeminden ayrılıyor mu (krem kenar ışığı)?
 - Kare köşelerinde boş siyah alan, içinden görünen duvar, kesilmiş baş var mı?
 - Arka arkaya iki plan aynı ölçek ve açıdaysa birini değiştir.

@@ -24,5 +24,11 @@ Birim metre; x sağ, y yukarı, z izleyiciye doğru. Kahraman 1,57 m, kafa merke
 ## Dizim örneği (bir satır, 3 plan)
 "Kolundan tutuyorsun. Ekmekler kalıyor." → ECU el kavrar (0,9 sn, ilk 0,17 sn'de temas, 0,1 sn hız çizgisi) → alçak yan takip, iki kişi koşar (1,3 sn) → boş oda, tavan iner (1,4 sn).
 
+## Odak
+`S.net([x,y,z], uzak, yakın)` odak uzaklığını verir. O uzaklığa yakın bir yüz varsa odak **göze kilitlenir**, `S.net` verilmezse karedeki en belirgin yüz seçilir. Bulanıklık gerçek mercekten hesaplanır: yaklaştıkça ve `fov` daraldıkça artar.
+- Özne nesneyse (ECU) ve arkada yüz varsa: `S.mercek({ goz: 0 })`.
+- Nesnenin önü arkası bulanıklaşıyorsa diyaframı kıs: `S.mercek({ f: 3.2 })`. Varsayılan 1.2.
+- Her yer net olsun (şema, uzay): `S.mercek({ kapali: 1 })`.
+
 ## Sarsıntı
 Yalnız darbede: `const [sx,sy] = sarsinti(u, vurusAni, 60, .6)` ve `sars:[sx*.001, sy*.001]`. 0,3 sn'de söner. Sürekli titreme yalnız korku ya da motor içindir (3–6 mm).

@@ -13,12 +13,12 @@ window.FILM = {
 Çapa: `'id'`, `'id:kelime'`, `'id:kelime#2'`, `'id:65%'`, `'id:son'`, sonuna `±saniye`. Aynı değeri kodda `FILM.an('6:yıl')` verir. Dosyayı `(() => { … })()` içine al.
 
 ## Yapi (y)
-`kutu(x,y,z,w,h,d,m)` (y taban) · `sil(x,y,z,r,h,m,{r2})` · `kure(x,y,z,r,m)` · `levha(w,h,m,{p,r})` · `zemin(w,d,m)` · `torna(profil,m)` · `boru(noktalar,r,m)` · `halka(x,y,z,R,r,m)` · `cik(noktalar,derinlik,m)` · `kaya(x,y,z,r,m)` · `koy(geometri,m,{p,r,s})` · `serp(geometri,m,[{p,r,s,c}])` çoğaltma · `icYuz(geometri,m)` içten görünen kabuk · `grup({p,r,ana,ad})` · `saydam`, `parilti(p,r,renk,a)`, `huzme(a,b,r1,r2,renk,a)`, `duman(p,r,renk)`.
+`kutu(x,y,z,w,h,d,m)` (y taban) · `sil(x,y,z,r,h,m,{r2})` · `kure(x,y,z,r,m)` · `levha(w,h,m,{p,r})` · `zemin(w,d,m)` · `torna(profil,m)` · `boru(noktalar,r,m)` · `halka(x,y,z,R,r,m)` · `cik(noktalar,derinlik,m)` · `kaya(x,y,z,r,m)` · `koy(geometri,m,{p,r,s})` · `serp(geometri,m,[{p,r,s,c}])` çoğaltma · `icYuz(geometri,m)` içten görünen kabuk · `grup({p,r,ana,ad})` · `saydam`, `parilti(p,r,renk,a)`, `huzme(a,b,r1,r2,renk,a)`, `duman(p,r,renk)` · `su(en,boy,o)` yansıtan su. `y.yuz = 'boya'` setin varsayılan yüzeyi.
 
-Seçenekler: `ad`, `ana` (üst grup), `kal` (dış hat kalınlığı, m; 0 = yok), `golgesiz`, `m:{ doku, dokuK:[tekrarX,tekrarY,0,0], kip:'carp'|'parla'|'cikartma', parla, spek, duz, ciz, cift, yan }`. Bir parçayı gizleyeceksen **grubunu** gizle; tek mesh gizlenince dış hattı kalır.
+Seçenekler: `ad`, `ana` (üst grup), `kal` (dış hat kalınlığı, m; 0 = yok), `golgesiz`, `m:{ doku, dokuK:[tekrarX,tekrarY,0,0], kip:'carp'|'parla'|'cikartma', parla, spek, duz, ciz, cift, yan, yuz, olc, pur, met, nor, asn }` (son altısı yüzey: `references/mekan.md`). Bir parçayı gizleyeceksen **grubunu** gizle; tek mesh gizlenince dış hattı kalır.
 
 ## Sahne (S)
-`S.kar(ad,o)` karakter (döner: `nokta('boy'|'kafa'|'eL'|'dG'|…)`, `avuc(el,x,y,z)`, `tut(el,h)`) · `S.yakala(ad,o,el,nokta,eksen,r)` eli bir kola ya da sapa kapatır · `S.esya(ad,{tur,p,r,q,s})` · `S.surus(ad,[{x,z,yaw}])` aynı pozdan kopyalar · `S.n.ad` set parçası · `S.kam` · `S.isik` · `S.golge({m,r,uz})` ya da `null` · `S.sek` alttan yansıma · `S.kenar` · `S.nokta(0..3,…)` · `S.sis` · `S.gok` · `S.net` · `S.ton` · `S.ust(c=>…)` 2B katman (sıfır = kare ortası) · `S.ekr([x,y,z])` dünyadan ekrana · `S.t`.
+`S.kar(ad,o)` karakter (döner: `nokta('boy'|'kafa'|'eL'|'dG'|…)`, `avuc(el,x,y,z)`, `tut(el,h)`) · `S.yakala(ad,o,el,nokta,eksen,r)` eli bir kola ya da sapa kapatır · `S.esya(ad,{tur,p,r,q,s})` · `S.surus(ad,[{x,z,yaw}])` aynı pozdan kopyalar · `S.n.ad` set parçası · `S.kam` · `S.isik` · `S.golge({m,r,uz})` ya da `null` · `S.sek` alttan yansıma · `S.kenar` · `S.nokta(0..3,…)` · `S.sis` · `S.gok` · `S.net` · `S.mercek({ f, goz:0, kapali:1 })` · `S.hacim` · `S.hava` · `S.cevre` · `S.kalip` · `S.onde(ad,[sağ,yukarı,ileri],o)` · `S.ton` · `S.ust(c=>…)` 2B katman (sıfır = kare ortası) · `S.ekr([x,y,z])` dünyadan ekrana · `S.t`.
 
 `S.kar` ek alanları: `tur` (aynı kadro tipinden ikinci kişi), `kafasiz:1`, `can` (nefes/salınım 0..1), `kafaYaw`, `rG/rL` ön kol dönmesi.
 

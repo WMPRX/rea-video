@@ -18,9 +18,16 @@ Kaynak: iki referans video (21 dk + daha uzun bir bölüm). Birincisi rea-video 
 - Öznenin bir kenarında 3 px krem kenar ışığı (`S.kenar`), koyu zeminde şarttır.
 - Yerde temas gölgesi, köşelerde ortam kapanması, huzme, havada toz: hepsi derinlik içindir.
 
+- Işık **hacimlidir**: kapı, pencere, far ve lamba havada görünür demet bırakır, yüzün ışıklı yanına yumuşak bir parlama verir (`S.hacim`).
+
+## Malzeme
+Renk bloğu ve kontur çizgi filmdir; yüzeyin ışığa tepkisi gerçektir. Metal, taş, tahta, deri, kumaş, cam ve ten aynı ışıkta **farklı** parlamalıdır. Yakından bakınca çizik, aşınma ve doku görünür, genel planda kaybolur. Hangi parçaya hangi yüzey: `references/mekan.md`, "Yüzeyler".
+
 ## Derinlik
-1. Ön: bulanık, kısmen kadraj dışı nesne ya da omuz. 2. Orta: net özne. 3. Arka: en az iki katman, sis rengine doğru soluklaşır.
-Alan derinliği her planda (`S.net`). Geniş mercek (fov 54–66), yüz yakınında 42–50.
+1. Ön: bulanık, kısmen kadraj dışı nesne ya da omuz. 2. Orta: net özne. 3. Arka: en az iki katman. 4. Ufuk: sırt, kent ya da bulut kütlesi.
+- **Hava:** uzaklaştıkça karşıtlık ve doygunluk düşer, renk mavi-griye kayar. Uzak ile yakın aynı netlikteyse mekân maket gibi durur.
+- **Mercek:** geniş diyafram. Odak kahramanın gözünde, arka ve ön plan uzaklığına göre bulanık. Geniş mercek (fov 54–66), yüz yakınında 42–50.
+- **Su** mavi boya değildir: çevresini yansıtır, dalgada bozulur.
 
 ## Renk
 Bir perde = bir palet. İki komşu perde birbirine benzemez. Zemin 2–3 yakın ton; kahramanın sarısı ve beyaz kafası karede en doygun ve en açık leke olarak kalır.
@@ -34,4 +41,4 @@ Bir perde = bir palet. İki komşu perde birbirine benzemez. Zemin 2–3 yakın 
 | kurum, laboratuvar | `#2C2E6E` `#8E92C8` | `#F4F2FF` | `#FF5A4A` |
 
 ## Yasaklar
-Fotogerçek doku, yumuşak plastik parlama, saf siyah gölge, düz renk boş arka plan, simetrik ayakta duruş, göz hizasında ortalanmış art arda planlar, sallanan kukla kolu, zıplayan yazı animasyonu.
+Fotoğraftan alınmış doku, her malzemede aynı plastik parlama, mavi boyalı su, saf siyah gölge, düz renk boş arka plan, simetrik ayakta duruş, göz hizasında ortalanmış art arda planlar, sallanan kukla kolu, zıplayan yazı animasyonu.
