@@ -6,6 +6,7 @@ miks.json:
   muzik : {"kok": 38, "tempo": 84, "bolumler": [[an, mod, güç], ...]}   kok: MIDI nota; mod: gerilim | merak | nabiz | huzun | acilis | sus
   ortam : [[başlangıç, bitiş, tür, dB], ...]                             tür: ruzgar | sualti | ugultu | kan | ates | firtina | sehir | uzay
   efekt : [[an, tür, dB, pan?, perde?], ...]                             tür listesi: FX sözlüğü
+  denge : {"konusma": -17, "bosluk": -9, "ortam": -27}                  isteğe bağlı; anlatıma göre dB (aşağıdaki DENGE)
 an: saniye ya da sahne.js ile aynı yazım: "6:kestirerek-.1", "3:65%", "3:üç#2", "7:son"
 """
 import json, re, subprocess, sys, unicodedata
@@ -103,6 +104,10 @@ def f_robot():
     o = np.zeros(n(.75))
     for i, m in enumerate([84, 91, 88]): koy(o, sin_(hz(m) * (1 + .02 * np.sin(TAU * 26 * tt(.16))), .16) * zarf(.16, .01, .06), i * .17)
     return o
+# Anlatıma göre hedef seviyeler (dB, 150-6000 Hz). Referans videolar dinlenerek kondu: anlatım hep önde, müzik boşlukta açılır, ortam ancak fark edilir.
+DENGE = {"konusma": -20, "bosluk": -11, "ortam": -27}
+# Efekt türü kırpması: geçiş vızıltısı ve çizgi-film kabarcığı geride, gerçek temas sesleri önde kalsın
+KIRP = {"suzul": -4, "suzul_uzun": -3, "yuksel": -2, "kabarcik": -3, "alt": -2, "pat": -2, "robot": -3, "bip": -2, "buhar": -2, "kibar": -1, "cam": 2}
 FX = {k[2:]: v for k, v in list(globals().items()) if k.startswith("f_")}
 
 
@@ -176,26 +181,33 @@ def ana():
     if not var: print("  anlatim.wav yok: yalnız müzik ve efekt karıştırılıyor")
     ham = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(D / "anlatim.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout if var else b""
     an_ = np.zeros(N); v = np.frombuffer(ham, np.float32)[:N]; an_[: len(v)] = v; an_ = suz(an_, 75); dol = np.abs(an_); dol = dol > .02; an_ *= .17 / np.sqrt(np.mean(an_[dol] ** 2)) if dol.any() else 1
-    zr = suz(np.abs(an_), None, 4, 1); zr = np.clip(zr / .06, 0, 1); kis = 1 - .68 * zr                       # anlatım altında müzik/ortam çekilir
-    mz = muzik(mk["muzik"], T, an); mz = (mz * .55 + yanki(mz, 2.8) * .38) * kis * 10 ** (mk["muzik"].get("dB", 0) / 20)
+    zr = suz(np.abs(an_), None, 4, 1); zr = np.clip(zr / .06, 0, 1); zr = np.maximum(zr, np.roll(zr, -n(.12)))  # kısma kelimeden biraz önce başlar
+    DB = {**DENGE, **mk.get("denge", {})}; VR = np.sqrt(np.mean(suz(an_[dol], 150, 6000) ** 2)) if dol.any() else .15
+    guc = lambda x, m: np.sqrt(np.mean(suz(x.mean(0), 150, 6000)[m] ** 2)) if m.sum() > SR // 4 else 0
+    kis = 10 ** ((DB["konusma"] - DB["bosluk"]) / 20 * zr)                                                  # anlatım altında müzik çekilir
+    mz = muzik(mk["muzik"], T, an); mz = (mz * .55 + yanki(mz, 2.8) * .38); mz -= .35 * np.stack([suz(x, None, 110) for x in mz]); es = suz(mz.mean(0) ** 2, None, 3, 1) > 1e-3 * np.mean(mz ** 2) * 10
+    mz *= VR * 10 ** (DB["bosluk"] / 20) / (guc(mz, es) or 1) * kis * 10 ** (mk["muzik"].get("dB", 0) / 20)
     ot = np.zeros((2, N))
     for a, b, tur, db in mk.get("ortam", []):
         a, b = an(a), min(an(b), T); s = b - a
         for c in (0, 1): koy(ot[c], ortam(tur, s) * zarf(s, min(.35, s / 3), min(.35, s / 3)) * 10 ** (db / 20), a)
-    ot *= .8 * (1 - .5 * zr); ef = np.zeros((2, N))
+    ot *= VR * 10 ** ((DB["ortam"] + 4) / 20) / .025 * (1 - .37 * zr); ef = np.zeros((2, N))
     for e in mk.get("efekt", []):
         a, tur, db = an(e[0]), e[1], e[2]; pan = e[3] if len(e) > 3 else 0; per = e[4] if len(e) > 4 else 0
         if tur not in FX: raise SystemExit(f"efekt yok: {tur} ({', '.join(sorted(FX))})")
-        y = bir(FX[tur]()) * .5 * 10 ** (db / 20)
+        y = bir(FX[tur]()) * .5 * 10 ** ((db + KIRP.get(tur, 0)) / 20)
         if per: k = 2 ** (per / 12); y = np.interp(np.arange(0, len(y) - 1, k), np.arange(len(y)), y)
         for c, w in ((0, np.cos((pan + 1) * np.pi / 4)), (1, np.sin((pan + 1) * np.pi / 4))): koy(ef[c], y * w * 1.2, max(0, a))
-    ef = (ef + yanki(ef, mk.get("oda", 1.4)) * mk.get("yanki", .3)) * .85 * (1 - .42 * zr); an2 = np.stack([an_, an_]); an2 = an2 + yanki(an2, .7) * .045
+    ef = (ef + yanki(ef, mk.get("oda", 1.4)) * mk.get("yanki", .3)) * .85 * (1 - .45 * zr); an2 = np.stack([an_, an_]); an2 = an2 + yanki(an2, .7) * .045
     # denetim: konuşma sırasında anlatım - yatak farkı (dB, 300-4000 Hz); 9 dB altı satır yazdırılır
     b_, a_ = suz((mz + ot + ef).mean(0), 300, 4000), suz(an_, 300, 4000)
     for l in ses["satirlar"] if var else []:
         i, j = n(l["bas"]), n(l["bit"]); g = 20 * np.log10((np.sqrt(np.mean(a_[i:j] ** 2)) + 1e-9) / (np.sqrt(np.mean(b_[i:j] ** 2)) + 1e-9))
         if g < 9 or "--denet" in sys.argv: print(f"  satır {l['id']}: anlatım yataktan {g:.0f} dB yukarıda" + (" (AZ)" if g < 9 else ""))
-    x = an2 + mz + ot + ef; x *= np.stack([np.clip((T - np.arange(N) / SR) / .6, 0, 1)] * 2); x = np.tanh(x * 1.1) / 1.1
+    if "--denet" in sys.argv and dol.any():
+        ko, bo = zr > .8, zr < .15; d = lambda x, m: 20 * np.log10((guc(x, m) + 1e-9) / VR)
+        print(f"  müzik: konuşmada {d(mz, ko & es):.0f}, boşlukta {d(mz, bo & es):.0f} dB | ortam {d(ot, ko):.0f}/{d(ot, bo):.0f} | efekt {d(ef, ko):.0f}/{d(ef, bo):.0f} | müziksiz süre %{100 * (1 - es.mean()):.0f}")
+    x = an2 + mz + ot + ef; x *= np.stack([np.sin(np.clip((T - np.arange(N) / SR) / 1.1, 0, 1) * np.pi / 2)] * 2); x = np.tanh(x * 1.1) / 1.1
     p = subprocess.run(["ffmpeg", "-y", "-loglevel", "info", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11:print_format=summary", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(D / "ses.m4a")], input=x.T.astype(np.float32).tobytes(), capture_output=True)
     if p.returncode: raise SystemExit(p.stderr.decode()[-800:])
     print(D.name, " ".join(re.findall(r"Output (?:Integrated|True Peak):\s+\S+ \S+", p.stderr.decode())), f"{T:.1f} sn, {len(mk.get('efekt', []))} efekt")

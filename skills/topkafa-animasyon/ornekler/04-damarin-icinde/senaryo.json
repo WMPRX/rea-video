@@ -11,7 +11,8 @@
  "satirlar": [
   {
    "id": "1",
-   "metin": "Bir damarın içindesin. Ve o şey, seni yemeye geliyor."
+   "metin": "Bir damarın içindesin. Ve o şey, seni yemeye geliyor.",
+   "tohum": 101
   },
   {
    "id": "2",
@@ -24,7 +25,9 @@
   },
   {
    "id": "4",
-   "metin": "Bu bir alyuvar. Çekirdeğini attı. Oksijene, daha çok yer açmak için."
+   "metin": "Bu bir alyuvar. Çekirdeğini attı. Oksijene daha çok yer açmak için.",
+   "tohum": 100,
+   "sonra": 0.64
   },
   {
    "id": "5",

@@ -10,7 +10,7 @@ const tarayici = () => pw.chromium.launch({ args: ['--use-gl=angle', '--use-angl
 async function sayfa(b = br) { const p = await b.newPage(); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.error(m.text().slice(0, 1500)); }); p.on('pageerror', e => { console.error('SAHNE HATASI', e.message); }); await p.goto(pathToFileURL(path.join(M, 'oynatici.html')).href); await p.addScriptTag({ path: path.join(D, 'sahne.js') }); p.sure = await p.evaluate(s => window.baslat(s), ses); return p; }
 const ilk = await sayfa(), sure = ilk.sure, N = Math.round(sure * fps); console.log(`süre ${sure.toFixed(2)} sn, ${N} kare`);
 const planlar = await ilk.evaluate(() => window.FILM.planlar.map((p, i) => [i + 1, +p.bas.toFixed(2), +p.bit.toFixed(2), p.ad || '']));
-if (A.includes('--plan')) console.log(planlar.map(x => x.join('\t')).join('\n'));
+if (A.includes('--plan')) { console.log(planlar.map(x => x.join('\t')).join('\n')); await br.close(); process.exit(0); }
 const yaz = async (p, t, f) => fs.writeFileSync(f, Buffer.from(await p.evaluate(t => window.jpeg(t, .92), t), 'base64'));
 if (A.includes('--kareler') || A.includes('--tablo') || A.includes('--plankare')) {
   const T = A.includes('--kareler') ? al('kareler').split(',').map(Number) : A.includes('--plankare') ? planlar.map(x => lerp(x[1], x[2], .6)) : planlar.flatMap(x => [x[1] + .05, lerp(x[1], x[2], .55), x[2] - .05]); function lerp(a, b, t) { return a + (b - a) * t; }

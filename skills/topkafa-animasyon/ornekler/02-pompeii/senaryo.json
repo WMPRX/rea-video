@@ -41,7 +41,9 @@
   },
   {
    "id": "7",
-   "metin": "Seksen bir ekmek. Bırakamıyor."
+   "metin": "Seksen bir ekmek. Bırakamıyor.",
+   "tohum": 100,
+   "sonra": 0.56
   },
   {
    "id": "8",
@@ -50,12 +52,16 @@
   {
    "id": "9",
    "metin": "Bin sekiz yüz yıl sonra, biri o fırını açıyor. Ve seksen bir ekmek, hâlâ içeride.",
-   "once": 0.5
+   "once": 0.5,
+   "oku": "Bin sekiz yüz yıl sonra, biri o fırını açıyor. Ve seksen bir ekmek, hâlâ içeri-de.",
+   "tohum": 101,
+   "sonra": 0.4
   },
   {
    "id": "10",
-   "metin": "Seksen ikincisi mi? O, sendeydi.",
-   "once": 0.3
+   "metin": "Seksen ikincisi mi? O sendeydi.",
+   "once": 0.3,
+   "tohum": 100
   }
  ]
 }

@@ -18,7 +18,7 @@ window.FILM = {
 Seçenekler: `ad`, `ana` (üst grup), `kal` (dış hat kalınlığı, m; 0 = yok), `golgesiz`, `m:{ doku, dokuK:[tekrarX,tekrarY,0,0], kip:'carp'|'parla'|'cikartma', parla, spek, duz, ciz, cift, yan }`. Bir parçayı gizleyeceksen **grubunu** gizle; tek mesh gizlenince dış hattı kalır.
 
 ## Sahne (S)
-`S.kar(ad,o)` karakter (döner: `nokta('boy'|'kafa'|'eL'|'dG'|…)`, `avuc(el,x,y,z)`) · `S.esya(ad,{tur,p,r,q,s})` · `S.surus(ad,[{x,z,yaw}])` aynı pozdan kopyalar · `S.n.ad` set parçası · `S.kam` · `S.isik` · `S.golge({m,r,uz})` ya da `null` · `S.sek` alttan yansıma · `S.kenar` · `S.nokta(0..3,…)` · `S.sis` · `S.gok` · `S.net` · `S.ton` · `S.ust(c=>…)` 2B katman (sıfır = kare ortası) · `S.ekr([x,y,z])` dünyadan ekrana · `S.t`.
+`S.kar(ad,o)` karakter (döner: `nokta('boy'|'kafa'|'eL'|'dG'|…)`, `avuc(el,x,y,z)`, `tut(el,h)`) · `S.yakala(ad,o,el,nokta,eksen,r)` eli bir kola ya da sapa kapatır · `S.esya(ad,{tur,p,r,q,s})` · `S.surus(ad,[{x,z,yaw}])` aynı pozdan kopyalar · `S.n.ad` set parçası · `S.kam` · `S.isik` · `S.golge({m,r,uz})` ya da `null` · `S.sek` alttan yansıma · `S.kenar` · `S.nokta(0..3,…)` · `S.sis` · `S.gok` · `S.net` · `S.ton` · `S.ust(c=>…)` 2B katman (sıfır = kare ortası) · `S.ekr([x,y,z])` dünyadan ekrana · `S.t`.
 
 `S.kar` ek alanları: `tur` (aynı kadro tipinden ikinci kişi), `kafasiz:1`, `can` (nefes/salınım 0..1), `kafaYaw`, `rG/rL` ön kol dönmesi.
 

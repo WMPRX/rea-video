@@ -37,12 +37,18 @@
   },
   {
    "id": "7",
-   "metin": "Rüzgâr mı? Saatte yüz kilometre esiyor. Ama hava o kadar ince ki, yüzüne tüy değmiş gibi."
+   "metin": "Rüzgâr mı? Saatte yüz kilometre esiyor. Ama hava o kadar ince ki, yüzüne tüy değmiş gibi.",
+   "oku": "Rüzgyar mı? Saatte yüz kilometre esiyor. Ama hava o kadar ince ki, yüzüne tüy değmiş gibi.",
+   "tohum": 102,
+   "sonra": 0.4
   },
   {
    "id": "8",
    "metin": "Rüzgâr kapı çalamaz.",
-   "once": 0.15
+   "once": 0.15,
+   "tohum": 103,
+   "sonra": 0.16,
+   "oku": "Rüz-gâar kapı çalamaz."
   },
   {
    "id": "9",
@@ -52,7 +58,9 @@
   },
   {
    "id": "10",
-   "metin": "Yıllar önce susan, küçük bir gezgin. Pili bitmeden, kapıyı bulmuş."
+   "metin": "Yıllar önce susan küçük bir gezgin. Pili bitmeden, kapıyı bulmuş.",
+   "tohum": 100,
+   "sonra": 0.56
   },
   {
    "id": "11",

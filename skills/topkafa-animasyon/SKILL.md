@@ -34,16 +34,16 @@ Her biri ayrı konu, mekân ve palettir; `video.mp4` sonucu, `pafta.jpg` her pla
 Komutlar bu skill klasöründen çalışır. Gerekenler: Node ≥ 18 + Playwright Chromium, ffmpeg, Python ≥ 3.10 + `numpy scipy`.
 
 1. **Konu ve metin.** `cp -r sablon <is-klasoru>`. `senaryo.json` içine 9–11 satır yaz (`references/senaryo.md`). Sayı ve tarihleri kaynaktan doğrula, doğrulayamadığını kullanıcıya söyle.
-2. **Seslendirme.** `python3 araclar/ses.py <is>` → `ses.json` (kelime zamanları) + `anlatim.wav`. Taslakta ücret harcamamak için `--sessiz`.
+2. **Seslendirme.** `python3 araclar/ses.py <is>` → `ses.json` (kelime zamanları) + `anlatim.wav`. Dinle ve telaffuzu düzelt (`references/ses.md`, "Telaffuz"). Taslakta ücret harcamamak için `--sessiz`.
 3. **Plan listesi.** Her satıra 2–4 plan, kesmeler kelimelere bağlı (`on: '6:kestirerek-.1'`). Ortalama 1,7 sn. Önce liste: *ölçek, açı, kim ne yapıyor, hangi kelimede ne değişiyor*.
 4. **Sahne kodu.** `sahne.js`: `kadro`, `esya`, `setler`, `planlar`.
 5. **Bakarak düzelt.** `node araclar/render.mjs <is> --plankare` bütün planların tek paftasını `<is>/_render/pafta.jpg` olarak verir. Paftayı gerçekten aç ve incele. Sorunlu planın hareketini sık kareyle denetle: `--kareler 12.1,12.2,12.3,…`.
-6. **Ses.** `miks.json` yaz, `python3 araclar/muzik.py <is>` → `ses.m4a` (−15 LUFS).
+6. **Ses.** `miks.json` yaz, `python3 araclar/muzik.py <is>` → `ses.m4a` (−15 LUFS). `--denet` ile dengeyi ölç, `node araclar/dinle.mjs <is>` ile dinlet (`references/ses.md`).
 7. **Render.** `node araclar/render.mjs <is> --isci 3` → `video.mp4`. 50 sn film dört çekirdekte (ekran kartsız) yaklaşık 8–10 dakikadır; arka planda çalıştır, `--isci` sayısını çekirdek sayısından bir eksik tut. Yarıda kesilirse `--devam`. Sonradan düzelen planları tek başına yenile: `--planlar 7,12`.
 
 ## Teslimden önce her planda bak
 
-- Omuz, dirsek, bilek kesintisiz mi? El, tuttuğu şeye **değiyor** mu? (`avuc()` ile hesapla, gözle tahmin etme.)
+- Omuz, dirsek, bilek kesintisiz mi? El, tuttuğu şeye **değiyor** mu? Bardak, sap, kulp: `{ kavra: r }` + `tut()` (`references/karakter.md`, "Nesne tutma"); gözle tahmin etme.
 - Karakter kazık gibi mi duruyor? Ağırlık tek bacakta, omuz ve leğen ters eğik, iki kol farklı yükseklikte olmalı.
 - Jestin hazırlığı, taşması ve sönmesi var mı? Planın başı, ortası ve sonu yan yana konduğunda siluet değişmeli; değişmiyorsa `oyna()` ile en az üç anahtar yaz.
 - Üç derinlik katmanı var mı: önde bulanık bir şey, ortada özne, arkada dekor?
